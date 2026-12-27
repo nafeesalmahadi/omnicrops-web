@@ -5,6 +5,7 @@
   <img alt="Django 5.2" src="https://img.shields.io/badge/Django-5.2_LTS-123524?logo=django&logoColor=white">
   <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-CPU-4C7B3A?logo=onnx&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/Languages-English_%7C_বাংলা-F2B81C">
+  <a href="../../actions/workflows/tests.yml"><img alt="Tests" src="../../actions/workflows/tests.yml/badge.svg"></a>
 </p>
 
 <p align="center">
@@ -76,7 +77,9 @@ Then open http://127.0.0.1:8000. The container downloads the model at the first 
 <p align="center"><img src="docs/images/result.png" alt="Result page"></p>
 <p align="center"><img src="docs/images/phone.png" alt="Four pages on a phone, three in Bangla and one in dark mode"></p>
 
-<sub>The answers in these pictures come from a small test model. They only show the pages.</sub>
+<p align="center"><img src="docs/images/parts.png" alt="Important parts of a corn leaf: the long spot stays bright"></p>
+
+<sub>These answers come from the real OmniNet-LG model on lab photos of PlantVillage. In the last picture the bright parts are the ones that matter most for the answer.</sub>
 
 ## Results
 

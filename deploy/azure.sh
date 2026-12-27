@@ -27,9 +27,10 @@ done
 [ -f model/omninet_lg.onnx.data ] || curl -fsL -o model/omninet_lg.onnx.data "${BASE%/}/omninet_lg.onnx.data" || rm -f model/omninet_lg.onnx.data
 
 echo "3/5 Writing the settings ..."
-if [ ! -f .env ]; then
+if [ ! -s .env ]; then
   KEY=$(head -c 48 /dev/urandom | base64 | tr -d '/+=\n')
-  sed "s|^SECRET_KEY=.*|SECRET_KEY=$KEY|; s|^DEBUG=.*|DEBUG=0|" .env.example > .env
+  if [ -f .env.example ]; then sed "s|^SECRET_KEY=.*|SECRET_KEY=$KEY|; s|^DEBUG=.*|DEBUG=0|" .env.example > .env
+  else printf 'SECRET_KEY=%s\nDEBUG=0\n' "$KEY" > .env; fi
   chmod 600 .env
 fi
 sed -i '/^DOMAIN=/d' .env && echo "DOMAIN=$DOMAIN" >> .env

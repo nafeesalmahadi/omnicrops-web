@@ -12,9 +12,10 @@ fi
 echo "2/4 Installing the packages (only slow the first time) ..."
 .venv/bin/python -m pip install -q --upgrade pip
 .venv/bin/python -m pip install -q -r requirements.txt
-if [ ! -f .env ]; then
+if [ ! -s .env ]; then
   KEY=$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(50))')
-  sed "s|^SECRET_KEY=.*|SECRET_KEY=$KEY|" .env.example > .env
+  if [ -f .env.example ]; then sed "s|^SECRET_KEY=.*|SECRET_KEY=$KEY|" .env.example > .env
+  else printf 'SECRET_KEY=%s\nDEBUG=1\nALLOWED_HOSTS=localhost,127.0.0.1\n' "$KEY" > .env; fi
 fi
 echo "3/4 Preparing the database ..."
 .venv/bin/python manage.py migrate -v 0
