@@ -1,0 +1,8 @@
+{
+  "name": "OmniCrops",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt && sed \"s|^SECRET_KEY=.*|SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(50))')|; s|^ALLOWED_HOSTS=.*|ALLOWED_HOSTS=localhost,127.0.0.1,.app.github.dev|; s|^CSRF_TRUSTED_ORIGINS=.*|CSRF_TRUSTED_ORIGINS=https://*.app.github.dev,https://localhost:8000|\" .env.example > .env && python manage.py migrate && (python manage.py get_model || true)",
+  "postAttachCommand": "python manage.py runserver 0.0.0.0:8000",
+  "forwardPorts": [8000],
+  "portsAttributes": {"8000": {"label": "OmniCrops website", "onAutoForward": "openBrowser"}}
+}
