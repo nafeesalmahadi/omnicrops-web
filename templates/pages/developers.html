@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "For developers" %} | OmniCrops{% endblock %}
+{% block content %}
+<article class="wrap page narrow">
+  <h1>{% trans "For developers" %}</h1>
+  <p class="lead">{% trans "Send one photo and get the answer as JSON. Photos sent this way are not saved." %}</p>
+  <h2>{% trans "Send a photo" %}</h2>
+  <pre><code>curl -F "photo=@leaf.jpg" -F "crop=tomato" {{ base }}{% url 'api_predict' %}</code></pre>
+  <p>{% trans "The field crop is optional. It can be:" %} {% for c in crop_keys %}<code>{{ c }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+  <h2>{% trans "The answer" %}</h2>
+<pre><code>{
+  "model": "OmniNet-LG",
+  "answer": {"class": "Tomato___Late_blight", "crop": "tomato",
+             "name": "Late blight of tomato", "healthy": false, "confidence": 0.91},
+  "sure": true,
+  "field_tested": true,
+  "top": [ ... ],
+  "photo_notes": [],
+  "advice": {"signs": [ ... ], "cause": "...", "now": [ ... ], "prevent": [ ... ]},
+  "time_ms": 144.0
+}</code></pre>
+  <ul class="plain"><li>{% trans "Show the advice only if sure is true. If it is false ask for a new photo." %}</li><li>{% trans "Tell the user if field_tested is false." %}</li><li>{% trans "Send the header Accept-Language: bn to get the texts in Bangla." %}</li></ul>
+  <h2>{% trans "Other addresses" %}</h2>
+  <ul class="plain"><li><code>GET <a href="{% url 'api_classes' %}">{% url 'api_classes' %}</a></code> {% trans "all 38 classes" %}</li><li><code>GET <a href="{% url 'api_health' %}">{% url 'api_health' %}</a></code> {% trans "tells if the model is ready" %}</li></ul>
+</article>
+{% endblock %}

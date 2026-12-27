@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Your photos and privacy" %} | OmniCrops{% endblock %}
+{% block content %}
+<article class="wrap page narrow">
+  <h1>{% trans "Your photos and privacy" %}</h1>
+  <h2>{% trans "What is saved" %}</h2>
+  <p>{% trans "Your photo, the answer of the model, the time and what you write in the form below the result. The place that a phone may save inside a photo is removed." %}</p>
+  <h2>{% trans "Who can see it" %}</h2>
+  <p>{% trans "Only you and the people who run this site. If you choose to share a result anyone with the link can see it until you make it private again." %}</p>
+  <h2>{% trans "How long it is kept" %}</h2>
+  <p>{% blocktrans %}Checks without an account are deleted after {{ days }} days. Checks in an account stay until you delete them. You can delete every photo at any time.{% endblocktrans %}</p>
+  <h2>{% trans "Research" %}</h2>
+  <p>{% trans "Your photo is used for research only if you tick the box. Such photos may be kept longer to train and test the model. They are removed when you delete the check." %}</p>
+  <h2>{% trans "Cookies" %}</h2>
+  <p>{% trans "The site uses cookies only for your checks, your language and safe forms. There is no advertising and no tracking." %}</p>
+</article>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n omni %}
+{% block title %}{% trans "Plant library" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1>{% trans "Plant library" %}</h1>
+  <p class="lead">{% trans "All crops and diseases that the model knows, with signs, cause and advice." %}</p>
+  <div class="search">{% icon "search" %}<input type="search" data-search placeholder="{% trans 'Search: tomato, blight, yellow spots' %}" aria-label="{% trans 'Search in the library' %}"></div>
+  <p class="empty" data-nothing hidden>{% trans "Nothing found. Try another word." %}</p>
+  {% for c in crops %}
+  <section class="shelf" id="{{ c.key }}" data-shelf {% if crop and crop != c.key %}hidden{% endif %}>
+    <div class="shelf-crop">{% leaf c.key %}<h2>{{ c.name }}</h2><a class="small" href="{% url 'check' %}?crop={{ c.key }}">{% trans "Check a leaf of this crop" %}</a></div>
+    <ul>{% for k in c.classes %}<li data-item="{{ k.name|lower }} {{ c.name|lower }} {{ c.key }} {{ k.agent|lower }} {{ k.signs|join:' '|lower }}"><a href="{% url 'library_item' k.slug %}"><b>{{ k.name }}</b><span>{% if k.healthy %}{{ k.signs|join:". " }}{% else %}{{ k.signs.0 }}{% endif %}</span></a></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+  {% if crop %}<p><a class="button" href="{% url 'library' %}">{% trans "Show all crops" %}</a></p>{% endif %}
+</div>
+{% endblock %}

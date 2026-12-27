@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n omni %}
+{% block title %}{% trans "Your photos" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1>{% blocktrans count n=items|length %}{{ n }} photo checked{% plural %}{{ n }} photos checked{% endblocktrans %}</h1>
+  {% if common %}<div class="verdict {% if common.healthy %}healthy{% else %}sick{% endif %} together"><p class="verdict-top">{% trans "All photos together" %}</p><h2>{{ common.name }}</h2><p>{% blocktrans with all=items|length %}{{ common_n }} of {{ all }} photos say this with a safe confidence. If the photos show the same plant this is the best guess.{% endblocktrans %}</p></div>
+  {% elif sure %}<div class="verdict unsure together"><p class="verdict-top">{% trans "All photos together" %}</p><h2>{% trans "The photos give different answers" %}</h2><p>{% trans "Look at each result. If all photos show the same plant take new photos or ask an expert." %}</p></div>
+  {% else %}<div class="verdict unsure together"><p class="verdict-top">{% trans "All photos together" %}</p><h2>{% trans "No safe answer for these photos" %}</h2><p>{% trans "Take new photos of one leaf each, close and in daylight." %}</p></div>{% endif %}
+  <ul class="cards">{% for d in items %}{% include "parts/check_card.html" %}{% endfor %}</ul>
+  <p><a class="button main" href="{% url 'check' %}">{% icon "camera" %}{% trans "Check another leaf" %}</a></p>
+</div>
+{% endblock %}

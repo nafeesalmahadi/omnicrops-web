@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+whitenoise>=6.6
+gunicorn>=22
+dj-database-url>=2.2
+Pillow>=10
+numpy>=1.26
+opencv-python-headless>=4.9
+onnxruntime>=1.18
+# Only if you use PostgreSQL (for example Supabase) through DATABASE_URL:
+# psycopg[binary]>=3.1

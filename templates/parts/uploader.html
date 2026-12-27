@@ -1,0 +1,47 @@
+{% load i18n omni static %}
+<form class="uploader" id="uploader" action="{% url 'check' %}" method="post" enctype="multipart/form-data"
+  data-max="{{ max_photos|default:5 }}" data-mb="{{ max_mb|default:10 }}"
+  data-t-one="{% trans 'Check this photo' %}" data-t-many="{% trans 'Check these photos' %}" data-t-remove="{% trans 'Remove' %}" data-t-trim="{% trans 'Trim to the leaf' %}"
+  data-t-wrong="{% trans 'This file is not a JPG, PNG or WEBP photo.' %}" data-t-limit="{% trans 'You can check up to five photos at once.' %}" data-t-net="{% trans 'The site did not answer. Check your internet connection and try again.' %}"
+  data-t-camera="{% trans 'The camera could not be opened. Allow it in your browser or choose a saved photo.' %}">
+  {% csrf_token %}
+  {% if not model_ready %}<p class="message error">{% trans "The model file is not installed yet. The person who runs this site has to add it." %}</p>{% endif %}
+  <div class="drop" data-drop>
+    <div class="drop-empty">
+      <p class="drop-title">{% trans "Put a leaf photo here" %}</p>
+      <div class="drop-buttons">
+        <button type="button" class="button main" data-camera>{% icon "camera" %}{% trans "Take a photo" %}</button>
+        <label class="button" for="photos">{% icon "photo" %}{% trans "Choose a photo" %}</label>
+      </div>
+      <input class="file" id="photos" type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple>
+      <input class="file" id="shot" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+      <p class="small">{% trans "JPG, PNG or WEBP. Up to five photos of the same plant." %}</p>
+    </div>
+    <ul class="picked" data-picked hidden></ul>
+  </div>
+  <p class="form-error" data-error role="alert" hidden></p>
+  <div class="uploader-options">
+    <label for="crop">{% trans "Which crop is it?" %}</label>
+    <select name="crop" id="crop">
+      <option value="">{% trans "I do not know. Let the model decide." %}</option>
+      {% for k, name in crop_choices %}<option value="{{ k }}" {% if k == crop %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <label class="tick"><input type="checkbox" name="may_use"> <span>{% trans "My photo may be used for research to make the model better." %}</span></label>
+  </div>
+  <button class="button main wide" data-send>{% trans "Check this photo" %}</button>
+  <div class="working" data-working hidden role="status">
+    <div class="scan"><img alt="" data-scan></div>
+    <p>{% trans "Looking at the leaf. This takes a few seconds." %}</p>
+  </div>
+</form>
+<dialog class="dialog" id="trim">
+  <h2>{% trans "Trim to one leaf" %}</h2>
+  <p>{% trans "Move the corners so that one sick leaf fills the frame." %}</p>
+  <div class="trim-area"><img alt="" data-trim-img><div class="trim-box" data-trim-box tabindex="0" aria-label="{% trans 'Frame. Move it with the arrow keys.' %}"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+  <div class="dialog-buttons"><button type="button" class="button" data-close>{% trans "Cancel" %}</button><button type="button" class="button main" data-trim-ok>{% trans "Use this part" %}</button></div>
+</dialog>
+<dialog class="dialog" id="camera">
+  <h2>{% trans "Take a photo" %}</h2>
+  <video playsinline muted></video>
+  <div class="dialog-buttons"><button type="button" class="button" data-close>{% trans "Cancel" %}</button><button type="button" class="button main" data-snap>{% trans "Take the photo" %}</button></div>
+</dialog>

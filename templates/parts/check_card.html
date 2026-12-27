@@ -1,0 +1,11 @@
+{% load i18n omni %}{% with info=d.info %}
+<li class="card">
+  <a href="{{ d.get_absolute_url }}">
+    <img src="{% url 'photo' d.id %}" alt="" loading="lazy" width="120" height="120">
+    <div>
+      <p class="card-crop">{{ info.crop_name }}</p>
+      <p class="card-name">{% if d.sure %}{{ info.name }}{% else %}{% blocktrans with name=info.name %}Not sure, maybe: {{ name }}{% endblocktrans %}{% endif %}</p>
+      <p class="card-line"><span class="dot {% if not d.sure %}unsure{% elif info.healthy %}healthy{% else %}sick{% endif %}"></span>{{ d.percent }}%<time datetime="{{ d.created|date:'c' }}">{{ d.created|date:"j M Y, H:i" }}</time></p>
+    </div>
+  </a>
+</li>{% endwith %}

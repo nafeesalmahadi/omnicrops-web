@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Contact" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page narrow">
+  <h1>{% trans "Contact" %}</h1>
+  <p>{% trans "Write to the research team about a mistake, an idea or field photos that you want to give. For urgent plant problems call an agriculture officer." %}</p>
+  <form method="post" class="form">{% include "parts/form.html" %}<button class="button main">{% trans "Send the message" %}</button></form>
+</div>
+{% endblock %}

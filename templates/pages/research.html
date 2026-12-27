@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n omni static %}
+{% block title %}{% trans "Research" %} | OmniCrops{% endblock %}
+{% block content %}
+<article class="wrap page paper-page">
+  <h1>{% trans "A high lab score is not enough" %}</h1>
+  <p class="lead">{% trans "This site comes from a study of leaf disease models. We asked what really helps when a model leaves the lab and meets a real field." %}</p>
+
+  <section><h2>{% trans "The model behind the site" %}</h2>
+    <p>{% trans "OmniNet-LG joins two networks. ConvNeXt-Tiny is good at small spots and patterns. Swin-Tiny compares distant parts of the leaf. The two exchange information region by region and a leaf map tells them where the leaf is. The model has 58.2 million parameters." %}</p>
+    <figure class="wide-figure"><a href="{% static 'img/architecture.webp' %}"><img src="{% static 'img/architecture.webp' %}" alt="{% trans 'Diagram of the OmniNet-LG model' %}" loading="lazy" width="2000" height="1127"></a><figcaption>{% trans "OmniNet-LG. S1 to S4 are the four stages of each network." %}</figcaption></figure></section>
+
+  <section><h2>{% trans "How we tested it" %}</h2>
+    <p>{% blocktrans with lab=paper.LAB_PHOTOS field=paper.FIELD_PHOTOS n=paper.FIELD_CLASSES %}We trained on PlantVillage, a public set of lab photos, and removed training photos that look too much like a test photo. Then we tested on {{ lab }} lab photos and on {{ field }} field photos of {{ n }} classes from PlantDoc.{% endblocktrans %}</p>
+    <figure class="wide-figure"><a href="{% static 'img/methodology.webp' %}"><img src="{% static 'img/methodology.webp' %}" alt="{% trans 'Diagram with the steps of the study' %}" loading="lazy" width="2000" height="1127"></a><figcaption>{% trans "The steps of the study." %}</figcaption></figure></section>
+
+  <section><h2>{% trans "Eight models side by side" %}</h2>
+    <p>{% trans "All strong models are close to 99% in the lab. In the field all of them lose more than half of that. Real field photos in training help every model." %}</p>
+    <div class="table-box"><table>
+      <thead><tr><th scope="col">{% trans "Model" %}</th><th scope="col">{% trans "Size (million)" %}</th><th scope="col">{% trans "Lab" %}</th><th scope="col">{% trans "Field, no field photos in training" %}</th><th scope="col">{% trans "Field, with field photos in training" %}</th></tr></thead>
+      <tbody>{% for m in paper.MODELS %}<tr {% if forloop.first %}class="ours"{% endif %}><th scope="row">{{ m.name }}</th><td>{{ m.size|floatformat:1 }}</td><td>{{ m.lab|floatformat:2 }}%</td><td><span class="cell-bar" style="--v:{{ m.before|floatformat:'1u' }}%"></span>{{ m.before|floatformat:2 }}%</td><td><span class="cell-bar after" style="--v:{{ m.after|floatformat:'1u' }}%"></span>{{ m.after|floatformat:2 }}%</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">{% trans "Lab: mean of two runs. Field without field photos: two runs combined. Field with field photos: 3-fold test, every photo was tested by a model that never saw it. Between the first three models of the last column there is no clear difference." %}</p></section>
+
+  <section><h2>{% trans "A few field photos help a lot" %}</h2>
+    <p>{% trans "About 130 field photos raised the accuracy of OmniNet-LG by 16 points. No change of the model gave us that much. This is why the site asks if your photo may be used for research." %}</p>
+    <div class="columns" role="img" aria-label="{% trans 'Accuracy with 0, 5, 10, 20 or all field photos for each class: 43, 59, 64, 68 and 78 percent' %}">{% for s in paper.SHOTS %}<div><em>{{ s.value|floatformat:1 }}%</em><b style="--v:{{ s.value|floatformat:'1u' }}%"></b><span>{% if s.label == 'All' %}{% trans "All" %}{% else %}{{ s.label }}{% endif %}</span></div>{% endfor %}</div>
+    <p class="small">{% trans "Field photos drawn for each class. All means about 1,920 photos in each round." %}</p></section>
+
+  <section><h2>{% trans "What did not work" %}</h2>
+    <ul class="plain"><li>{% trans "The leaf map was our main idea, but on field photos the model did better without it." %}</li><li>{% trans "The usual way to correct confidence scores on lab photos made them worse on field photos for all eight models. This site uses a correction from field photos." %}</li><li>{% trans "Good looking heat maps do not mean that the model is right." %}</li></ul></section>
+
+  <section><h2>{% trans "Limits of this site" %}</h2>
+    <ul class="plain"><li>{% trans "It always answers with one of 38 classes, also for other plants or for a photo without a leaf." %}</li><li>{% trans "Ten classes were never tested on field photos." %}</li><li>{% trans "It cannot find two diseases on one leaf and it does not say how strong the disease is." %}</li><li>{% trans "The choice of the crop and the trimming of the photo were not part of the tests in the paper." %}</li><li>{% trans "It has not been tested with farmers yet." %}</li></ul></section>
+
+  {% if model_info.classes %}<section><h2>{% trans "The file that runs now" %}</h2><dl class="facts"><div><dt>{% trans "Model" %}</dt><dd>{{ model_info.model }}</dd></div><div><dt>{% trans "Lab test" %}</dt><dd>{{ model_info.lab_test_accuracy }}%</dd></div><div><dt>{% trans "Field photos, 3-fold test" %}</dt><dd>{{ model_info.field_accuracy_3fold }}%</dd></div></dl></section>{% endif %}
+</article>
+{% endblock %}

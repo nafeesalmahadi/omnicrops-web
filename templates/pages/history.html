@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n omni %}
+{% block title %}{% trans "My checks" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1>{% trans "My checks" %}</h1>
+  {% if not user.is_authenticated and counts.all %}<p class="notice quiet">{% trans "These checks are saved for this browser only." %} <a href="{% url 'signup' %}">{% trans "Create an account" %}</a> {% trans "to keep them and see them on other devices." %}</p>{% endif %}
+  {% if counts.all %}
+  <nav class="filter" aria-label="{% trans 'Show' %}">
+    <a href="?crop={{ q.crop }}" {% if not q.state %}aria-current="true"{% endif %}>{% trans "All" %} <b>{{ counts.all }}</b></a>
+    <a href="?state=sick&amp;crop={{ q.crop }}" {% if q.state == 'sick' %}aria-current="true"{% endif %}><span class="dot sick"></span>{% trans "Disease" %} <b>{{ sick }}</b></a>
+    <a href="?state=healthy&amp;crop={{ q.crop }}" {% if q.state == 'healthy' %}aria-current="true"{% endif %}><span class="dot healthy"></span>{% trans "Healthy" %} <b>{{ counts.healthy }}</b></a>
+    <a href="?state=unsure&amp;crop={{ q.crop }}" {% if q.state == 'unsure' %}aria-current="true"{% endif %}><span class="dot unsure"></span>{% trans "Not sure" %} <b>{{ unsure }}</b></a>
+  </nav>
+  <form class="inline" method="get"><input type="hidden" name="state" value="{{ q.state }}"><label for="hc">{% trans "Crop" %}</label><select id="hc" name="crop" data-submit><option value="">{% trans "All crops" %}</option>{% for k, name in crop_choices %}<option value="{{ k }}" {% if k == q.crop %}selected{% endif %}>{{ name }}</option>{% endfor %}</select><button class="button" data-hide-js>{% trans "Show" %}</button></form>
+  {% if page.object_list %}<ul class="cards">{% for d in page %}{% include "parts/check_card.html" %}{% endfor %}</ul>{% else %}<p class="empty">{% trans "No check fits this choice." %} <a href="{% url 'history' %}">{% trans "Show all" %}</a></p>{% endif %}
+  {% if page.paginator.num_pages > 1 %}<nav class="pages" aria-label="{% trans 'Pages' %}">{% if page.has_previous %}<a class="button" href="?{% with_page page.previous_page_number %}">{% trans "Newer" %}</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button" href="?{% with_page page.next_page_number %}">{% trans "Older" %}</a>{% endif %}</nav>{% endif %}
+  <div class="actions"><a class="button" href="{% url 'history_csv' %}">{% icon "download" %}{% trans "Download as a table" %}</a>
+    <form action="{% url 'history_clear' %}" method="post" data-sure="{% trans 'Delete all your photos and results?' %}">{% csrf_token %}<button class="button danger">{% icon "trash" %}{% trans "Delete everything" %}</button></form></div>
+  {% else %}
+  <div class="empty-big">{% leaf "tomato" %}<h2>{% trans "Nothing here yet" %}</h2><p>{% trans "Check your first leaf. The photo and its result will be kept here." %}</p><a class="button main" href="{% url 'check' %}">{% icon "camera" %}{% trans "Check a leaf" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

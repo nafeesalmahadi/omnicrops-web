@@ -1,0 +1,1058 @@
+#
+msgid ""
+msgstr ""
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+msgid "No account yet?"
+msgstr "এখনো অ্যাকাউন্ট নেই?"
+
+msgid "Create an account"
+msgstr "অ্যাকাউন্ট তৈরি করুন"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড বদলান"
+
+msgid "Your checks of this browser move into the account."
+msgstr "এই ব্রাউজারে করা আপনার পরীক্ষাগুলো অ্যাকাউন্টে চলে যাবে।"
+
+msgid "You have an account?"
+msgstr "আপনার অ্যাকাউন্ট আছে?"
+
+msgid ""
+"Take a photo of a leaf and see which disease it may have. For 14 crops, in "
+"English and Bangla."
+msgstr ""
+"পাতার ছবি তুলুন এবং দেখুন কোন রোগ হতে পারে। ১৪টি ফসলের জন্য, ইংরেজি ও "
+"বাংলায়।"
+
+msgid "Go to the content"
+msgstr "মূল অংশে যান"
+
+msgid "Main pages"
+msgstr "প্রধান পৃষ্ঠা"
+
+msgid "Check a leaf"
+msgstr "পাতা পরীক্ষা করুন"
+
+msgid "My checks"
+msgstr "আমার পরীক্ষা"
+
+msgid "Plant library"
+msgstr "রোগের তথ্যভান্ডার"
+
+msgid "Research"
+msgstr "গবেষণা"
+
+msgid "Light or dark"
+msgstr "আলো বা অন্ধকার"
+
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+msgid "Numbers of the site"
+msgstr "সাইটের পরিসংখ্যান"
+
+msgid "Admin"
+msgstr "অ্যাডমিন"
+
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+msgid ""
+"You can use the site without an account. With an account you see your checks"
+" on every device."
+msgstr ""
+"অ্যাকাউন্ট ছাড়াই সাইটটি ব্যবহার করা যায়। অ্যাকাউন্ট থাকলে সব ডিভাইসে আপনার"
+" পরীক্ষা দেখতে পাবেন।"
+
+msgid ""
+"A research tool. It gives a first idea and can be wrong. Ask an expert "
+"before you treat your plants."
+msgstr ""
+"এটি একটি গবেষণার সরঞ্জাম। এটি প্রাথমিক ধারণা দেয় এবং ভুল হতে পারে। গাছে "
+"ওষুধ দেওয়ার আগে বিশেষজ্ঞকে জিজ্ঞাসা করুন।"
+
+msgid "Sample photos: PlantVillage dataset (Hughes and Salathé, 2015)."
+msgstr "নমুনা ছবি: PlantVillage ডেটাসেট (Hughes and Salathé, 2015)।"
+
+msgid "Ask a person"
+msgstr "মানুষের পরামর্শ নিন"
+
+msgid "In Bangladesh you can call the Krishi Call Center:"
+msgstr "বাংলাদেশে কৃষি কল সেন্টারে ফোন করতে পারেন:"
+
+msgid "Or visit your nearest agriculture office."
+msgstr "অথবা কাছের কৃষি অফিসে যান।"
+
+msgid "More pages"
+msgstr "আরও পৃষ্ঠা"
+
+msgid "For developers"
+msgstr "ডেভেলপারদের জন্য"
+
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+msgid "Your photos and privacy"
+msgstr "আপনার ছবি ও গোপনীয়তা"
+
+msgid "Check"
+msgstr "পরীক্ষা"
+
+msgid "Library"
+msgstr "তথ্যভান্ডার"
+
+#, python-format
+msgid "Signed in as %(name)s"
+msgstr "%(name)s নামে সাইন ইন করা আছে"
+
+msgid "Page not found"
+msgstr "পৃষ্ঠা পাওয়া যায়নি"
+
+msgid "This page does not exist"
+msgstr "এই পৃষ্ঠাটি নেই"
+
+msgid ""
+"The result may be deleted or private. Results without an account open only "
+"in the browser that made them."
+msgstr ""
+"ফলাফলটি মুছে ফেলা হয়েছে বা ব্যক্তিগত হতে পারে। অ্যাকাউন্ট ছাড়া করা ফলাফল "
+"শুধু সেই ব্রাউজারেই খোলে।"
+
+msgid "Your photos"
+msgstr "আপনার ছবি"
+
+msgid "All photos together"
+msgstr "সব ছবি একসঙ্গে"
+
+msgid "The photos give different answers"
+msgstr "ছবিগুলো ভিন্ন ভিন্ন উত্তর দিচ্ছে"
+
+msgid ""
+"Look at each result. If all photos show the same plant take new photos or "
+"ask an expert."
+msgstr ""
+"প্রতিটি ফলাফল দেখুন। সব ছবি একই গাছের হলে নতুন ছবি তুলুন বা বিশেষজ্ঞকে "
+"জিজ্ঞাসা করুন।"
+
+msgid "No safe answer for these photos"
+msgstr "এই ছবিগুলোর জন্য নিরাপদ উত্তর নেই"
+
+msgid "Take new photos of one leaf each, close and in daylight."
+msgstr "প্রতিটি ছবিতে একটি করে পাতা রেখে দিনের আলোয় কাছ থেকে নতুন ছবি তুলুন।"
+
+msgid "Check another leaf"
+msgstr "আরেকটি পাতা পরীক্ষা করুন"
+
+#, python-format
+msgid ""
+"%(common_n)s of %(all)s photos say this with a safe confidence. If the "
+"photos show the same plant this is the best guess."
+msgstr ""
+"%(all)sটি ছবির মধ্যে %(common_n)sটি নিরাপদ মাত্রায় এটিই বলছে। ছবিগুলো একই "
+"গাছের হলে এটিই সবচেয়ে ভালো অনুমান।"
+
+msgid "For a better answer"
+msgstr "ভালো উত্তরের জন্য"
+
+msgid "Choose one leaf with clear signs."
+msgstr "স্পষ্ট লক্ষণ আছে এমন একটি পাতা নিন।"
+
+msgid "Hold it in daylight but not in direct sun."
+msgstr "দিনের আলোয় ধরুন, তবে সরাসরি রোদে নয়।"
+
+msgid "Go close until the leaf fills the picture."
+msgstr "কাছে যান যাতে পাতাটি পুরো ছবি জুড়ে থাকে।"
+
+msgid "Touch the leaf on the screen so that it is sharp."
+msgstr "ছবি পরিষ্কার করতে স্ক্রিনে পাতার উপর স্পর্শ করুন।"
+
+msgid "No photo at hand?"
+msgstr "হাতের কাছে ছবি নেই?"
+
+msgid "Try one of these lab photos."
+msgstr "ল্যাবের এই ছবিগুলোর একটি দিয়ে দেখুন।"
+
+msgid ""
+"Write to the research team about a mistake, an idea or field photos that you"
+" want to give. For urgent plant problems call an agriculture officer."
+msgstr ""
+"কোনো ভুল, পরামর্শ বা মাঠের ছবি দিতে চাইলে গবেষক দলকে লিখুন। গাছের জরুরি "
+"সমস্যায় কৃষি কর্মকর্তাকে ফোন করুন।"
+
+msgid "Send the message"
+msgstr "বার্তা পাঠান"
+
+msgid ""
+"Send one photo and get the answer as JSON. Photos sent this way are not "
+"saved."
+msgstr ""
+"একটি ছবি পাঠান এবং JSON আকারে উত্তর নিন। এভাবে পাঠানো ছবি সংরক্ষণ করা হয় "
+"না।"
+
+msgid "Send a photo"
+msgstr "ছবি পাঠান"
+
+msgid "The field crop is optional. It can be:"
+msgstr "crop ঘরটি ঐচ্ছিক। এর মান হতে পারে:"
+
+msgid "The answer"
+msgstr "উত্তর"
+
+msgid ""
+"Show the advice only if sure is true. If it is false ask for a new photo."
+msgstr "sure এর মান true হলেই পরামর্শ দেখান। false হলে নতুন ছবি চান।"
+
+msgid "Tell the user if field_tested is false."
+msgstr "field_tested এর মান false হলে ব্যবহারকারীকে জানান।"
+
+msgid "Send the header Accept-Language: bn to get the texts in Bangla."
+msgstr "বাংলায় লেখা পেতে Accept-Language: bn হেডার পাঠান।"
+
+msgid "Other addresses"
+msgstr "অন্যান্য ঠিকানা"
+
+msgid "all 38 classes"
+msgstr "৩৮টি শ্রেণির সবগুলো"
+
+msgid "tells if the model is ready"
+msgstr "মডেল প্রস্তুত কি না জানায়"
+
+msgid "These checks are saved for this browser only."
+msgstr "এই পরীক্ষাগুলো শুধু এই ব্রাউজারের জন্য সংরক্ষিত আছে।"
+
+msgid "to keep them and see them on other devices."
+msgstr "যাতে এগুলো থেকে যায় এবং অন্য ডিভাইসেও দেখা যায়।"
+
+msgid "Show"
+msgstr "দেখান"
+
+msgid "All"
+msgstr "সব"
+
+msgid "Disease"
+msgstr "রোগ"
+
+msgid "Healthy"
+msgstr "সুস্থ"
+
+msgid "Not sure"
+msgstr "নিশ্চিত নয়"
+
+msgid "Crop"
+msgstr "ফসল"
+
+msgid "All crops"
+msgstr "সব ফসল"
+
+msgid "No check fits this choice."
+msgstr "এই বাছাইয়ে কোনো পরীক্ষা নেই।"
+
+msgid "Show all"
+msgstr "সব দেখান"
+
+msgid "Pages"
+msgstr "পৃষ্ঠাসমূহ"
+
+msgid "Newer"
+msgstr "নতুনগুলো"
+
+msgid "Older"
+msgstr "পুরোনোগুলো"
+
+msgid "Download as a table"
+msgstr "টেবিল হিসেবে ডাউনলোড করুন"
+
+msgid "Delete all your photos and results?"
+msgstr "আপনার সব ছবি ও ফলাফল মুছে ফেলবেন?"
+
+msgid "Delete everything"
+msgstr "সবকিছু মুছুন"
+
+msgid "Nothing here yet"
+msgstr "এখনো কিছু নেই"
+
+msgid "Check your first leaf. The photo and its result will be kept here."
+msgstr "আপনার প্রথম পাতাটি পরীক্ষা করুন। ছবি ও ফলাফল এখানে থাকবে।"
+
+msgid "OmniCrops: check a leaf for diseases"
+msgstr "OmniCrops: পাতার রোগ পরীক্ষা করুন"
+
+msgid "Take a photo of the sick leaf. See what it may be."
+msgstr "আক্রান্ত পাতার ছবি তুলুন। দেখুন কী রোগ হতে পারে।"
+
+msgid ""
+"OmniCrops looks at one leaf of your plant, names the most likely disease and"
+" says what you can do now. If it is not sure it tells you so."
+msgstr ""
+"OmniCrops আপনার গাছের একটি পাতা দেখে সবচেয়ে সম্ভাব্য রোগের নাম বলে এবং এখন "
+"কী করবেন তা জানায়। নিশ্চিত না হলে সেটিও বলে দেয়।"
+
+msgid "14 crops and 26 diseases"
+msgstr "১৪টি ফসল ও ২৬টি রোগ"
+
+msgid "English and Bangla"
+msgstr "ইংরেজি ও বাংলা"
+
+msgid "Free and without an account"
+msgstr "বিনামূল্যে এবং অ্যাকাউন্ট ছাড়াই"
+
+msgid "The crops it knows"
+msgstr "যেসব ফসল এটি চেনে"
+
+msgid "Choose a crop to see its diseases with signs and advice."
+msgstr "রোগের লক্ষণ ও পরামর্শ দেখতে একটি ফসল বেছে নিন।"
+
+msgid "Healthy leaf only"
+msgstr "শুধু সুস্থ পাতা"
+
+msgid "Three kinds of answers"
+msgstr "তিন ধরনের উত্তর"
+
+msgid ""
+"A wrong answer that sounds sure can cost a harvest. So the site says how "
+"safe each answer is."
+msgstr ""
+"ভুল উত্তর নিশ্চিত শোনালে ফসল নষ্ট হতে পারে। তাই প্রতিটি উত্তর কতটা নিরাপদ তা"
+" সাইটটি জানায়।"
+
+msgid "The model is sure"
+msgstr "মডেল নিশ্চিত"
+
+msgid ""
+"The confidence is high and this disease was tested on real field photos. In "
+"our tests about nine of ten such answers were right."
+msgstr ""
+"নিশ্চয়তার মাত্রা বেশি এবং এই রোগ মাঠের আসল ছবিতে পরীক্ষা করা হয়েছে। আমাদের"
+" পরীক্ষায় এমন দশটি উত্তরের প্রায় নয়টি সঠিক ছিল।"
+
+msgid "Sure, but not tested in the field"
+msgstr "নিশ্চিত, তবে মাঠে পরীক্ষিত নয়"
+
+msgid ""
+"The model knows this disease only from lab photos. Ten of the 38 classes are"
+" like this. Compare the signs before you act."
+msgstr ""
+"মডেল এই রোগ শুধু ল্যাবের ছবি থেকে চেনে। ৩৮টি শ্রেণির দশটি এমন। ব্যবস্থা "
+"নেওয়ার আগে লক্ষণ মিলিয়ে দেখুন।"
+
+msgid "The model is not sure"
+msgstr "মডেল নিশ্চিত নয়"
+
+msgid ""
+"You get no treatment advice. The page shows the three closest answers and "
+"helps you take a better photo."
+msgstr ""
+"চিকিৎসার পরামর্শ দেওয়া হয় না। সবচেয়ে কাছের তিনটি উত্তর দেখানো হয় এবং "
+"ভালো ছবি তুলতে সাহায্য করা হয়।"
+
+msgid "How a good photo looks"
+msgstr "ভালো ছবি যেমন হয়"
+
+msgid "How often is it right?"
+msgstr "কতবার সঠিক হয়?"
+
+msgid "Clean lab photos"
+msgstr "ল্যাবের পরিষ্কার ছবি"
+
+msgid "Field photos, before the model saw any"
+msgstr "মাঠের ছবি, মডেল আগে মাঠের ছবি না দেখলে"
+
+msgid "Field photos, after training with field photos"
+msgstr "মাঠের ছবি, মাঠের ছবি দিয়ে শেখানোর পর"
+
+msgid ""
+"Real fields are harder than a lab. The model behind this site was trained "
+"with field photos too, but about one of five field photos can still get a "
+"wrong answer."
+msgstr ""
+"ল্যাবের চেয়ে আসল মাঠ কঠিন। এই সাইটের মডেল মাঠের ছবি দিয়েও শেখানো হয়েছে, "
+"তবু মাঠের পাঁচটি ছবির প্রায় একটিতে ভুল উত্তর আসতে পারে।"
+
+msgid "Read how we tested it"
+msgstr "আমরা কীভাবে পরীক্ষা করেছি পড়ুন"
+
+msgid "Checks"
+msgstr "পরীক্ষা"
+
+msgid "Model was sure"
+msgstr "মডেল নিশ্চিত ছিল"
+
+msgid "Users say right"
+msgstr "ব্যবহারকারী বলেছেন সঠিক"
+
+msgid "Photos for research"
+msgstr "গবেষণার জন্য ছবি"
+
+msgid "Checked by an expert"
+msgstr "বিশেষজ্ঞ যাচাই করেছেন"
+
+msgid "Checks in the last 30 days"
+msgstr "গত ৩০ দিনের পরীক্ষা"
+
+msgid "Most common answers"
+msgstr "সবচেয়ে বেশি আসা উত্তর"
+
+msgid "No checks yet."
+msgstr "এখনো কোনো পরীক্ষা নেই।"
+
+msgid "Mistakes that users report"
+msgstr "ব্যবহারকারীদের জানানো ভুল"
+
+msgid "Model said"
+msgstr "মডেল বলেছে"
+
+msgid "User said"
+msgstr "ব্যবহারকারী বলেছেন"
+
+msgid "Times"
+msgstr "কতবার"
+
+msgid "No mistakes reported yet."
+msgstr "এখনো কোনো ভুল জানানো হয়নি।"
+
+msgid "Look at the photos"
+msgstr "ছবিগুলো দেখুন"
+
+msgid ""
+"Users are not experts. Their answers show where to look, not how accurate "
+"the model is."
+msgstr ""
+"ব্যবহারকারীরা বিশেষজ্ঞ নন। তাঁদের উত্তর কোথায় দেখতে হবে তা জানায়, মডেল "
+"কতটা সঠিক তা নয়।"
+
+msgid ""
+"All crops and diseases that the model knows, with signs, cause and advice."
+msgstr "মডেল যেসব ফসল ও রোগ চেনে তার লক্ষণ, কারণ ও পরামর্শ।"
+
+msgid "Search: tomato, blight, yellow spots"
+msgstr "খুঁজুন: টমেটো, ধসা, হলুদ দাগ"
+
+msgid "Search in the library"
+msgstr "তথ্যভান্ডারে খুঁজুন"
+
+msgid "Nothing found. Try another word."
+msgstr "কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।"
+
+msgid "Check a leaf of this crop"
+msgstr "এই ফসলের পাতা পরীক্ষা করুন"
+
+msgid "Show all crops"
+msgstr "সব ফসল দেখান"
+
+msgid "Signs"
+msgstr "লক্ষণ"
+
+msgid "What it means"
+msgstr "এর অর্থ"
+
+msgid "Cause"
+msgstr "কারণ"
+
+msgid "What to do now"
+msgstr "এখন কী করবেন"
+
+msgid "Keep it healthy"
+msgstr "সুস্থ রাখুন"
+
+msgid "Prevent it"
+msgstr "প্রতিরোধ"
+
+msgid "The model was tested on field photos of this class."
+msgstr "এই শ্রেণির মাঠের ছবিতে মডেলটি পরীক্ষা করা হয়েছে।"
+
+msgid ""
+"The model was tested on this class only with lab photos, not with field "
+"photos. Take its answer with care."
+msgstr ""
+"এই শ্রেণিতে মডেলটি শুধু ল্যাবের ছবিতে পরীক্ষা করা হয়েছে, মাঠের ছবিতে নয়। "
+"উত্তরটি সাবধানে নিন।"
+
+msgid ""
+"These texts are general advice. They do not come from the model. Ask an "
+"agriculture officer before you use any product."
+msgstr ""
+"এই লেখাগুলো সাধারণ পরামর্শ। এগুলো মডেল থেকে আসে না। কোনো ওষুধ ব্যবহারের আগে "
+"কৃষি কর্মকর্তাকে জিজ্ঞাসা করুন।"
+
+#, python-format
+msgid "More about: %(crop)s"
+msgstr "%(crop)s সম্পর্কে আরও"
+
+msgid "What is saved"
+msgstr "কী সংরক্ষণ করা হয়"
+
+msgid ""
+"Your photo, the answer of the model, the time and what you write in the form"
+" below the result. The place that a phone may save inside a photo is "
+"removed."
+msgstr ""
+"আপনার ছবি, মডেলের উত্তর, সময় এবং ফলাফলের নিচের ফর্মে আপনি যা লেখেন। ফোন "
+"ছবির ভেতরে যে স্থানের তথ্য রাখতে পারে তা মুছে ফেলা হয়।"
+
+msgid "Who can see it"
+msgstr "কে দেখতে পারে"
+
+msgid ""
+"Only you and the people who run this site. If you choose to share a result "
+"anyone with the link can see it until you make it private again."
+msgstr ""
+"শুধু আপনি এবং যাঁরা সাইটটি চালান। ফলাফল শেয়ার করলে আবার ব্যক্তিগত না করা "
+"পর্যন্ত লিংক থাকা যে কেউ দেখতে পারবেন।"
+
+msgid "How long it is kept"
+msgstr "কতদিন রাখা হয়"
+
+msgid ""
+"Your photo is used for research only if you tick the box. Such photos may be"
+" kept longer to train and test the model. They are removed when you delete "
+"the check."
+msgstr ""
+"আপনি টিক দিলেই কেবল ছবি গবেষণায় ব্যবহার করা হয়। মডেল শেখাতে ও পরীক্ষা করতে"
+" এমন ছবি বেশি দিন রাখা হতে পারে। আপনি পরীক্ষাটি মুছলে ছবিও মুছে যায়।"
+
+msgid "Cookies"
+msgstr "কুকি"
+
+msgid ""
+"The site uses cookies only for your checks, your language and safe forms. "
+"There is no advertising and no tracking."
+msgstr ""
+"সাইটটি শুধু আপনার পরীক্ষা, ভাষা ও নিরাপদ ফর্মের জন্য কুকি ব্যবহার করে। কোনো "
+"বিজ্ঞাপন বা নজরদারি নেই।"
+
+#, python-format
+msgid ""
+"Checks without an account are deleted after %(days)s days. Checks in an "
+"account stay until you delete them. You can delete every photo at any time."
+msgstr ""
+"অ্যাকাউন্ট ছাড়া করা পরীক্ষা %(days)s দিন পর মুছে ফেলা হয়। অ্যাকাউন্টের "
+"পরীক্ষা আপনি না মোছা পর্যন্ত থাকে। যেকোনো সময় যেকোনো ছবি মুছতে পারেন।"
+
+msgid "A high lab score is not enough"
+msgstr "ল্যাবে ভালো ফলই যথেষ্ট নয়"
+
+msgid ""
+"This site comes from a study of leaf disease models. We asked what really "
+"helps when a model leaves the lab and meets a real field."
+msgstr ""
+"এই সাইট পাতার রোগের মডেল নিয়ে একটি গবেষণা থেকে এসেছে। ল্যাব ছেড়ে আসল মাঠে "
+"গেলে মডেলকে আসলে কী সাহায্য করে, আমরা সেটিই জানতে চেয়েছি।"
+
+msgid "The model behind the site"
+msgstr "সাইটের পেছনের মডেল"
+
+msgid ""
+"OmniNet-LG joins two networks. ConvNeXt-Tiny is good at small spots and "
+"patterns. Swin-Tiny compares distant parts of the leaf. The two exchange "
+"information region by region and a leaf map tells them where the leaf is. "
+"The model has 58.2 million parameters."
+msgstr ""
+"OmniNet-LG দুটি নেটওয়ার্ককে যুক্ত করে। ConvNeXt-Tiny ছোট দাগ ও নকশা ভালো "
+"ধরে। Swin-Tiny পাতার দূরের অংশগুলো তুলনা করে। দুটি অংশ অঞ্চল ধরে ধরে তথ্য "
+"বিনিময় করে এবং একটি পাতার মানচিত্র জানায় পাতা কোথায় আছে। মডেলটিতে ৫ কোটি "
+"৮২ লাখ প্যারামিটার আছে।"
+
+msgid "Diagram of the OmniNet-LG model"
+msgstr "OmniNet-LG মডেলের চিত্র"
+
+msgid "OmniNet-LG. S1 to S4 are the four stages of each network."
+msgstr "OmniNet-LG। S1 থেকে S4 প্রতিটি নেটওয়ার্কের চারটি ধাপ।"
+
+msgid "How we tested it"
+msgstr "আমরা কীভাবে পরীক্ষা করেছি"
+
+msgid "Diagram with the steps of the study"
+msgstr "গবেষণার ধাপগুলোর চিত্র"
+
+msgid "The steps of the study."
+msgstr "গবেষণার ধাপসমূহ।"
+
+msgid "Eight models side by side"
+msgstr "আটটি মডেল পাশাপাশি"
+
+msgid ""
+"All strong models are close to 99% in the lab. In the field all of them lose"
+" more than half of that. Real field photos in training help every model."
+msgstr ""
+"ল্যাবে সব শক্তিশালী মডেল প্রায় ৯৯% সঠিক। মাঠে সবগুলো এর অর্ধেকের বেশি "
+"হারায়। শেখানোর সময় মাঠের আসল ছবি দিলে প্রতিটি মডেল ভালো করে।"
+
+msgid "Model"
+msgstr "মডেল"
+
+msgid "Size (million)"
+msgstr "আকার (মিলিয়ন)"
+
+msgid "Lab"
+msgstr "ল্যাব"
+
+msgid "Field, no field photos in training"
+msgstr "মাঠ, মাঠের ছবি ছাড়া শেখানো"
+
+msgid "Field, with field photos in training"
+msgstr "মাঠ, মাঠের ছবি দিয়ে শেখানো"
+
+msgid ""
+"Lab: mean of two runs. Field without field photos: two runs combined. Field "
+"with field photos: 3-fold test, every photo was tested by a model that never"
+" saw it. Between the first three models of the last column there is no clear"
+" difference."
+msgstr ""
+"ল্যাব: দুই রানের গড়। মাঠের ছবি ছাড়া: দুই রান একসঙ্গে। মাঠের ছবিসহ: তিন "
+"ভাগের পরীক্ষা, প্রতিটি ছবি এমন মডেল পরীক্ষা করেছে যা ছবিটি আগে দেখেনি। শেষ "
+"কলামের প্রথম তিন মডেলের মধ্যে স্পষ্ট পার্থক্য নেই।"
+
+msgid "A few field photos help a lot"
+msgstr "মাঠের অল্প কিছু ছবিই অনেক সাহায্য করে"
+
+msgid ""
+"About 130 field photos raised the accuracy of OmniNet-LG by 16 points. No "
+"change of the model gave us that much. This is why the site asks if your "
+"photo may be used for research."
+msgstr ""
+"মাঠের প্রায় ১৩০টি ছবি OmniNet-LG এর সঠিকতা ১৬ পয়েন্ট বাড়িয়েছে। মডেলের "
+"কোনো পরিবর্তনে আমরা এতটা পাইনি। তাই সাইটটি জিজ্ঞাসা করে আপনার ছবি গবেষণায় "
+"ব্যবহার করা যাবে কি না।"
+
+msgid ""
+"Accuracy with 0, 5, 10, 20 or all field photos for each class: 43, 59, 64, "
+"68 and 78 percent"
+msgstr ""
+"প্রতি শ্রেণিতে মাঠের ০, ৫, ১০, ২০ বা সব ছবি দিয়ে সঠিকতা: ৪৩, ৫৯, ৬৪, ৬৮ ও "
+"৭৮ শতাংশ"
+
+msgid ""
+"Field photos drawn for each class. All means about 1,920 photos in each "
+"round."
+msgstr ""
+"প্রতি শ্রেণি থেকে নেওয়া মাঠের ছবি। সব মানে প্রতি রাউন্ডে প্রায় ১,৯২০টি "
+"ছবি।"
+
+msgid "What did not work"
+msgstr "যা কাজ করেনি"
+
+msgid ""
+"The leaf map was our main idea, but on field photos the model did better "
+"without it."
+msgstr ""
+"পাতার মানচিত্র আমাদের প্রধান ধারণা ছিল, কিন্তু মাঠের ছবিতে এটি ছাড়াই মডেল "
+"ভালো করেছে।"
+
+msgid ""
+"The usual way to correct confidence scores on lab photos made them worse on "
+"field photos for all eight models. This site uses a correction from field "
+"photos."
+msgstr ""
+"ল্যাবের ছবি দিয়ে নিশ্চয়তার মাত্রা ঠিক করার প্রচলিত উপায়ে মাঠের ছবিতে আটটি"
+" মডেলেরই ফল খারাপ হয়েছে। এই সাইট মাঠের ছবি থেকে পাওয়া সংশোধন ব্যবহার করে।"
+
+msgid "Good looking heat maps do not mean that the model is right."
+msgstr "সুন্দর হিট ম্যাপ মানেই মডেল সঠিক, তা নয়।"
+
+msgid "Limits of this site"
+msgstr "এই সাইটের সীমাবদ্ধতা"
+
+msgid ""
+"It always answers with one of 38 classes, also for other plants or for a "
+"photo without a leaf."
+msgstr ""
+"এটি সব সময় ৩৮টি শ্রেণির একটি উত্তর দেয়, অন্য গাছ বা পাতা ছাড়া ছবির "
+"ক্ষেত্রেও।"
+
+msgid "Ten classes were never tested on field photos."
+msgstr "দশটি শ্রেণি কখনো মাঠের ছবিতে পরীক্ষা করা হয়নি।"
+
+msgid ""
+"It cannot find two diseases on one leaf and it does not say how strong the "
+"disease is."
+msgstr "এক পাতায় দুটি রোগ ধরতে পারে না এবং রোগ কতটা তীব্র তা বলে না।"
+
+msgid ""
+"The choice of the crop and the trimming of the photo were not part of the "
+"tests in the paper."
+msgstr "ফসল বেছে দেওয়া ও ছবি ছাঁটার সুবিধা গবেষণাপত্রের পরীক্ষার অংশ ছিল না।"
+
+msgid "It has not been tested with farmers yet."
+msgstr "এখনো কৃষকদের সঙ্গে পরীক্ষা করা হয়নি।"
+
+msgid "The file that runs now"
+msgstr "এখন যে ফাইলটি চলছে"
+
+msgid "Lab test"
+msgstr "ল্যাব পরীক্ষা"
+
+msgid "Field photos, 3-fold test"
+msgstr "মাঠের ছবি, তিন ভাগের পরীক্ষা"
+
+#, python-format
+msgid ""
+"We trained on PlantVillage, a public set of lab photos, and removed training"
+" photos that look too much like a test photo. Then we tested on %(lab)s lab "
+"photos and on %(field)s field photos of %(n)s classes from PlantDoc."
+msgstr ""
+"আমরা PlantVillage এর ল্যাবের ছবি দিয়ে মডেল শিখিয়েছি এবং পরীক্ষার ছবির "
+"সঙ্গে খুব মিলে যায় এমন ছবি বাদ দিয়েছি। তারপর ল্যাবের %(lab)sটি ছবি এবং "
+"PlantDoc এর %(n)sটি শ্রেণির মাঠের %(field)sটি ছবিতে পরীক্ষা করেছি।"
+
+msgid "Your leaf photo"
+msgstr "আপনার পাতার ছবি"
+
+msgid "Show the photo"
+msgstr "ছবি দেখান"
+
+msgid "Show the important parts"
+msgstr "গুরুত্বপূর্ণ অংশ দেখান"
+
+msgid "Covering parts of the leaf one by one. This can take half a minute."
+msgstr "পাতার অংশগুলো একে একে ঢেকে দেখা হচ্ছে। আধা মিনিট লাগতে পারে।"
+
+msgid ""
+"Bright parts matter most for this answer. We cover small parts of the photo "
+"and see how much the confidence falls. This shows where the model looks. It "
+"does not prove that the answer is right."
+msgstr ""
+"উজ্জ্বল অংশগুলো এই উত্তরের জন্য সবচেয়ে গুরুত্বপূর্ণ। আমরা ছবির ছোট ছোট অংশ "
+"ঢেকে দেখি নিশ্চয়তা কতটা কমে। এতে বোঝা যায় মডেল কোথায় দেখছে। উত্তর সঠিক, "
+"এটি তার প্রমাণ নয়।"
+
+msgid "About your photo"
+msgstr "আপনার ছবি সম্পর্কে"
+
+msgid "No safe answer for this photo"
+msgstr "এই ছবির জন্য নিরাপদ উত্তর নেই"
+
+msgid "No disease found"
+msgstr "কোনো রোগ পাওয়া যায়নি"
+
+msgid "This looks like a disease"
+msgstr "এটি রোগ মনে হচ্ছে"
+
+msgid "confidence"
+msgstr "নিশ্চয়তা"
+
+msgid ""
+"This class was tested only on lab photos and never on field photos. Compare "
+"the signs below with your plant before you act."
+msgstr ""
+"এই শ্রেণি শুধু ল্যাবের ছবিতে পরীক্ষা করা হয়েছে, মাঠের ছবিতে নয়। ব্যবস্থা "
+"নেওয়ার আগে নিচের লক্ষণগুলো আপনার গাছের সঙ্গে মিলিয়ে দেখুন।"
+
+msgid ""
+"About one of ten such answers is wrong. Compare the signs below with your "
+"plant."
+msgstr ""
+"এমন দশটি উত্তরের প্রায় একটি ভুল হয়। নিচের লক্ষণগুলো আপনার গাছের সঙ্গে "
+"মিলিয়ে দেখুন।"
+
+msgid "Take a new photo of one leaf in daylight. Go close and keep it sharp."
+msgstr ""
+"দিনের আলোয় একটি পাতার নতুন ছবি তুলুন। কাছে যান এবং ছবি পরিষ্কার রাখুন।"
+
+msgid "Tell the site which crop it is. This leaves fewer wrong answers."
+msgstr "কোন ফসল তা সাইটকে জানান। এতে ভুল উত্তর কমে।"
+
+msgid "Compare your plant with the three closest answers below."
+msgstr "নিচের কাছাকাছি তিনটি উত্তরের সঙ্গে আপনার গাছ মিলিয়ে দেখুন।"
+
+msgid ""
+"Still not sure? Show the plant to an agriculture officer or call 16123 in "
+"Bangladesh."
+msgstr ""
+"তবু নিশ্চিত নন? কৃষি কর্মকর্তাকে গাছটি দেখান বা বাংলাদেশে ১৬১২৩ নম্বরে ফোন "
+"করুন।"
+
+msgid "Take a new photo"
+msgstr "নতুন ছবি তুলুন"
+
+msgid "Compare the closest answers"
+msgstr "কাছাকাছি উত্তরগুলো মিলিয়ে দেখুন"
+
+msgid "Two diseases can look alike. Which signs fit your plant best?"
+msgstr ""
+"দুটি রোগ দেখতে একই রকম হতে পারে। কোন লক্ষণগুলো আপনার গাছের সঙ্গে বেশি মেলে?"
+
+msgid "Stop reading"
+msgstr "পড়া বন্ধ করুন"
+
+msgid "Read it to me"
+msgstr "পড়ে শোনান"
+
+msgid "Print or save as PDF"
+msgstr "প্রিন্ট বা PDF সংরক্ষণ করুন"
+
+msgid "Make it private"
+msgstr "ব্যক্তিগত করুন"
+
+msgid "Share with an expert"
+msgstr "বিশেষজ্ঞকে পাঠান"
+
+msgid "Delete this photo and its result?"
+msgstr "এই ছবি ও ফলাফল মুছে ফেলবেন?"
+
+msgid "Delete"
+msgstr "মুছুন"
+
+msgid "Anyone with this link can see the result:"
+msgstr "এই লিংক থাকলে যে কেউ ফলাফল দেখতে পারবেন:"
+
+msgid "Copied"
+msgstr "কপি হয়েছে"
+
+msgid "Copy the link"
+msgstr "লিংক কপি করুন"
+
+msgid "Was this answer right?"
+msgstr "উত্তরটি কি সঠিক ছিল?"
+
+msgid ""
+"Your answer helps us to find mistakes, most of all if an expert has seen the"
+" plant."
+msgstr ""
+"আপনার উত্তর আমাদের ভুল খুঁজতে সাহায্য করে, বিশেষ করে কোনো বিশেষজ্ঞ গাছটি "
+"দেখে থাকলে।"
+
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+msgid "No"
+msgstr "না"
+
+msgid "I do not know"
+msgstr "জানি না"
+
+msgid "What is it really?"
+msgstr "আসলে এটি কী?"
+
+msgid "Note (optional)"
+msgstr "মন্তব্য (ঐচ্ছিক)"
+
+msgid "My photo may be used for research to make the model better."
+msgstr "মডেল আরও ভালো করতে আমার ছবি গবেষণায় ব্যবহার করা যাবে।"
+
+msgid "Save my answer"
+msgstr "আমার উত্তর সংরক্ষণ করুন"
+
+#, python-format
+msgid "Model %(m)s, %(ms)s ms."
+msgstr "মডেল %(m)s, %(ms)s মি.সে.।"
+
+#, python-format
+msgid ""
+"The photo does not fit the crop that you named (%(crop_name)s). Check the "
+"crop or take a new photo."
+msgstr ""
+"ছবিটি আপনার বলা ফসলের (%(crop_name)s) সঙ্গে মেলে না। ফসলটি ঠিক আছে কি না "
+"দেখুন বা নতুন ছবি তুলুন।"
+
+#, python-format
+msgid ""
+"The closest match is %(name)s, but the confidence is too low. Do not treat "
+"your plants because of this result."
+msgstr ""
+"সবচেয়ে কাছের মিল %(name)s, কিন্তু নিশ্চয়তা খুব কম। এই ফলাফলের কারণে গাছে "
+"ওষুধ দেবেন না।"
+
+#, python-format
+msgid "Confidence %(p)s percent"
+msgstr "নিশ্চয়তা %(p)s শতাংশ"
+
+#, python-format
+msgid "We call an answer safe from %(limit)s%%."
+msgstr "%(limit)s%% থেকে আমরা উত্তরকে নিরাপদ বলি।"
+
+#, python-format
+msgid ""
+"You told us that the crop is %(crop_name)s, so only answers for this crop "
+"are shown."
+msgstr ""
+"আপনি জানিয়েছেন ফসলটি %(crop_name)s, তাই শুধু এই ফসলের উত্তর দেখানো হয়েছে।"
+
+#, python-format
+msgid "Without this help the model would say: %(name)s."
+msgstr "এই তথ্য ছাড়া মডেল বলত: %(name)s।"
+
+#, python-format
+msgid "Not sure, maybe: %(name)s"
+msgstr "নিশ্চিত নয়, হতে পারে: %(name)s"
+
+msgid "Check this photo"
+msgstr "ছবিটি পরীক্ষা করুন"
+
+msgid "Check these photos"
+msgstr "ছবিগুলো পরীক্ষা করুন"
+
+msgid "Remove"
+msgstr "সরান"
+
+msgid "Trim to the leaf"
+msgstr "পাতা পর্যন্ত ছাঁটুন"
+
+msgid "This file is not a JPG, PNG or WEBP photo."
+msgstr "এই ফাইলটি JPG, PNG বা WEBP ছবি নয়।"
+
+msgid "You can check up to five photos at once."
+msgstr "একসঙ্গে সর্বোচ্চ পাঁচটি ছবি পরীক্ষা করা যায়।"
+
+msgid "The site did not answer. Check your internet connection and try again."
+msgstr "সাইট সাড়া দেয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+
+msgid ""
+"The camera could not be opened. Allow it in your browser or choose a saved "
+"photo."
+msgstr "ক্যামেরা খোলা যায়নি। ব্রাউজারে অনুমতি দিন বা সংরক্ষিত ছবি বেছে নিন।"
+
+msgid ""
+"The model file is not installed yet. The person who runs this site has to "
+"add it."
+msgstr "মডেল ফাইল এখনো বসানো হয়নি। যিনি সাইটটি চালান তাঁকে এটি যোগ করতে হবে।"
+
+msgid "Put a leaf photo here"
+msgstr "এখানে পাতার ছবি দিন"
+
+msgid "Take a photo"
+msgstr "ছবি তুলুন"
+
+msgid "Choose a photo"
+msgstr "ছবি বেছে নিন"
+
+msgid "JPG, PNG or WEBP. Up to five photos of the same plant."
+msgstr "JPG, PNG বা WEBP। একই গাছের সর্বোচ্চ পাঁচটি ছবি।"
+
+msgid "Which crop is it?"
+msgstr "এটি কোন ফসল?"
+
+msgid "I do not know. Let the model decide."
+msgstr "জানি না। মডেল ঠিক করুক।"
+
+msgid "Looking at the leaf. This takes a few seconds."
+msgstr "পাতাটি দেখা হচ্ছে। কয়েক সেকেন্ড লাগবে।"
+
+msgid "Trim to one leaf"
+msgstr "একটি পাতা পর্যন্ত ছাঁটুন"
+
+msgid "Move the corners so that one sick leaf fills the frame."
+msgstr "কোনাগুলো সরিয়ে একটি আক্রান্ত পাতা ফ্রেমের মধ্যে নিন।"
+
+msgid "Frame. Move it with the arrow keys."
+msgstr "ফ্রেম। তীর চিহ্নের বোতাম দিয়ে সরান।"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "Use this part"
+msgstr "এই অংশ ব্যবহার করুন"
+
+msgid "Take the photo"
+msgstr "ছবি তুলুন"
+
+msgid "Your name"
+msgstr "আপনার নাম"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "Subject"
+msgstr "বিষয়"
+
+msgid "Message"
+msgstr "বার্তা"
+
+msgid "Optional."
+msgstr "ঐচ্ছিক।"
+
+msgid "The photo is very small. Small spots may be lost."
+msgstr "ছবিটি খুব ছোট। ছোট দাগ হারিয়ে যেতে পারে।"
+
+msgid "The photo is very long. Trim it to the leaf."
+msgstr "ছবিটি খুব লম্বা। পাতা পর্যন্ত ছেঁটে নিন।"
+
+msgid "The photo is dark. Try again in daylight."
+msgstr "ছবিটি অন্ধকার। দিনের আলোয় আবার তুলুন।"
+
+msgid "The photo is very bright. Avoid direct sun on the leaf."
+msgstr "ছবিটি খুব উজ্জ্বল। পাতায় সরাসরি রোদ এড়িয়ে চলুন।"
+
+msgid ""
+"The photo looks blurry. Hold the phone still and touch the leaf on the "
+"screen to focus."
+msgstr ""
+"ছবিটি ঝাপসা মনে হচ্ছে। ফোন স্থির রাখুন এবং ফোকাস করতে স্ক্রিনে পাতার উপর "
+"স্পর্শ করুন।"
+
+msgid ""
+"There is little plant color in this photo. Is a leaf in the middle of it?"
+msgstr "এই ছবিতে গাছের রং কম। মাঝখানে কি একটি পাতা আছে?"
+
+msgid "Choose a photo first."
+msgstr "আগে একটি ছবি বেছে নিন।"
+
+msgid "Too many checks in a short time. Wait ten minutes and try again."
+msgstr "অল্প সময়ে অনেক বেশি পরীক্ষা হয়েছে। দশ মিনিট পর আবার চেষ্টা করুন।"
+
+msgid ""
+"No single part of the photo matters much for this answer. The model uses the"
+" whole picture."
+msgstr ""
+"এই উত্তরের জন্য ছবির কোনো একটি অংশ আলাদাভাবে গুরুত্বপূর্ণ নয়। মডেল পুরো "
+"ছবিটি ব্যবহার করে।"
+
+msgid "The link is open now. Anyone with the link can see this result."
+msgstr "লিংকটি এখন খোলা। লিংক থাকলে যে কেউ এই ফলাফল দেখতে পারবেন।"
+
+msgid "The result is private again."
+msgstr "ফলাফলটি আবার ব্যক্তিগত করা হয়েছে।"
+
+msgid "Thank you. Your answer is saved."
+msgstr "ধন্যবাদ। আপনার উত্তর সংরক্ষণ করা হয়েছে।"
+
+msgid "Your answer could not be saved. Check the form."
+msgstr "আপনার উত্তর সংরক্ষণ করা যায়নি। ফর্মটি দেখুন।"
+
+msgid "The photo and its result are deleted."
+msgstr "ছবি ও ফলাফল মুছে ফেলা হয়েছে।"
+
+#, python-format
+msgid "%(n)s results are deleted."
+msgstr "%(n)sটি ফলাফল মুছে ফেলা হয়েছে।"
+
+msgid "Your message is saved. We will answer by email."
+msgstr "আপনার বার্তা সংরক্ষণ করা হয়েছে। আমরা ইমেইলে উত্তর দেব।"
+
+msgid "Your account is ready. Your earlier checks are in it."
+msgstr "আপনার অ্যাকাউন্ট প্রস্তুত। আগের পরীক্ষাগুলো এতে আছে।"
+
+#, python-format
+msgid "This photo is larger than %(mb)s MB. Choose a smaller one."
+msgstr "এই ছবিটি %(mb)s MB এর চেয়ে বড়। ছোট একটি ছবি বেছে নিন।"
+
+msgid "This photo could not be opened. Try another one."
+msgstr "এই ছবিটি খোলা যায়নি। আরেকটি চেষ্টা করুন।"
+
+msgid "This photo is too small."
+msgstr "এই ছবিটি খুব ছোট।"
+
+msgid "English"
+msgstr "ইংরেজি"
+
+msgid "Bangla"
+msgstr "বাংলা"
+
+#, python-format
+msgid "%(n)s photo checked"
+msgid_plural "%(n)s photos checked"
+msgstr[0] "%(n)sটি ছবি পরীক্ষা করা হয়েছে"
+msgstr[1] "%(n)sটি ছবি পরীক্ষা করা হয়েছে"
+
+#, python-format
+msgid "%(n)s disease"
+msgid_plural "%(n)s diseases"
+msgstr[0] "%(n)sটি রোগ"
+msgstr[1] "%(n)sটি রোগ"

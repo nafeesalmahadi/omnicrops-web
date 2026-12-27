@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n omni static %}
+{% block title %}{% trans "OmniCrops: check a leaf for diseases" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>{% trans "Take a photo of the sick leaf. See what it may be." %}</h1>
+      <p class="lead">{% trans "OmniCrops looks at one leaf of your plant, names the most likely disease and says what you can do now. If it is not sure it tells you so." %}</p>
+      <ul class="hero-facts">
+        <li>{% trans "14 crops and 26 diseases" %}</li>
+        <li>{% trans "English and Bangla" %}</li>
+        <li>{% trans "Free and without an account" %}</li>
+      </ul>
+    </div>
+    {% include "parts/uploader.html" %}
+  </div>
+</section>
+<section class="field" aria-labelledby="crops-title">
+  <div class="wrap field-head"><h2 id="crops-title">{% trans "The crops it knows" %}</h2><p>{% trans "Choose a crop to see its diseases with signs and advice." %}</p></div>
+  <ul class="plots">
+    {% for c in crops %}<li class="plot plot-{{ c.key }}"><a href="{% url 'library' %}?crop={{ c.key }}">{% leaf c.key %}<span class="plot-name">{{ c.name }}</span><span class="plot-n">{% with n=c.diseases|length %}{% if n %}{% blocktrans count n=n %}{{ n }} disease{% plural %}{{ n }} diseases{% endblocktrans %}{% else %}{% trans "Healthy leaf only" %}{% endif %}{% endwith %}</span></a></li>{% endfor %}
+  </ul>
+</section>
+<section class="wrap block">
+  <h2>{% trans "Three kinds of answers" %}</h2>
+  <p class="lead">{% trans "A wrong answer that sounds sure can cost a harvest. So the site says how safe each answer is." %}</p>
+  <div class="answers">
+    <div class="answer sure"><h3>{% icon "check" %}{% trans "The model is sure" %}</h3><p>{% trans "The confidence is high and this disease was tested on real field photos. In our tests about nine of ten such answers were right." %}</p></div>
+    <div class="answer untested"><h3>{% icon "alert" %}{% trans "Sure, but not tested in the field" %}</h3><p>{% trans "The model knows this disease only from lab photos. Ten of the 38 classes are like this. Compare the signs before you act." %}</p></div>
+    <div class="answer unsure"><h3>{% icon "ask" %}{% trans "The model is not sure" %}</h3><p>{% trans "You get no treatment advice. The page shows the three closest answers and helps you take a better photo." %}</p></div>
+  </div>
+</section>
+<section class="wrap block two">
+  <div>
+    <h2>{% trans "How a good photo looks" %}</h2>
+    <ol class="steps">
+      <li>{% trans "Choose one leaf with clear signs." %}</li>
+      <li>{% trans "Hold it in daylight but not in direct sun." %}</li>
+      <li>{% trans "Go close until the leaf fills the picture." %}</li>
+      <li>{% trans "Touch the leaf on the screen so that it is sharp." %}</li>
+    </ol>
+  </div>
+  <div>
+    <h2>{% trans "How often is it right?" %}</h2>
+    <div class="bars" role="list">
+      <div role="listitem"><span>{% trans "Clean lab photos" %}</span><b style="--v:{{ paper.LAB|floatformat:'1u' }}%"></b><em>{{ paper.LAB|floatformat:1 }}%</em></div>
+      <div role="listitem"><span>{% trans "Field photos, before the model saw any" %}</span><b style="--v:{{ paper.FIELD_BEFORE|floatformat:'1u' }}%"></b><em>{{ paper.FIELD_BEFORE|floatformat:1 }}%</em></div>
+      <div role="listitem" class="now"><span>{% trans "Field photos, after training with field photos" %}</span><b style="--v:{{ paper.FIELD_AFTER|floatformat:'1u' }}%"></b><em>{{ paper.FIELD_AFTER|floatformat:1 }}%</em></div>
+    </div>
+    <p>{% trans "Real fields are harder than a lab. The model behind this site was trained with field photos too, but about one of five field photos can still get a wrong answer." %} <a href="{% url 'research' %}">{% trans "Read how we tested it" %}</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/uploader.js' %}" defer></script>{% endblock %}

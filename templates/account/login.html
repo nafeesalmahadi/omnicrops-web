@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Sign in" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page narrow">
+  <h1>{% trans "Sign in" %}</h1>
+  <form method="post" class="form"><input type="hidden" name="next" value="{{ next }}">{% include "parts/form.html" %}<button class="button main">{% trans "Sign in" %}</button></form>
+  <p>{% trans "No account yet?" %} <a href="{% url 'signup' %}">{% trans "Create an account" %}</a></p>
+</div>
+{% endblock %}

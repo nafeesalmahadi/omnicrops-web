@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n omni %}
+{% block title %}{{ info.name }} | OmniCrops{% endblock %}
+{% block content %}
+<article class="wrap page item">
+  <p class="back"><a href="{% url 'library' %}">{% trans "Plant library" %}</a> / <a href="{% url 'library' %}?crop={{ info.crop }}">{{ info.crop_name }}</a></p>
+  <header class="item-head"><div><h1>{{ info.name }}</h1>{% if not info.healthy %}<p>{{ info.kind_name }}: <i>{{ info.agent }}</i></p>{% endif %}<p class="speed speed-{{ info.speed }}">{{ info.speed_text }}</p></div>{% leaf info.crop %}</header>
+  <div class="item-grid">
+    <section><h2>{% trans "Signs" %}</h2><ul class="plain">{% for s in info.signs %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    <section><h2>{% if info.healthy %}{% trans "What it means" %}{% else %}{% trans "Cause" %}{% endif %}</h2><p>{{ info.cause }}</p></section>
+    <section><h2>{% trans "What to do now" %}</h2><ul class="plain">{% for s in info.now %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    <section><h2>{% if info.healthy %}{% trans "Keep it healthy" %}{% else %}{% trans "Prevent it" %}{% endif %}</h2><ul class="plain">{% for s in info.prevent %}<li>{{ s }}</li>{% endfor %}</ul></section>
+  </div>
+  <p class="notice {% if tested %}quiet{% endif %}">{% if tested %}{% trans "The model was tested on field photos of this class." %}{% else %}{% trans "The model was tested on this class only with lab photos, not with field photos. Take its answer with care." %}{% endif %}</p>
+  <p class="small">{% trans "These texts are general advice. They do not come from the model. Ask an agriculture officer before you use any product." %}</p>
+  <p><a class="button main" href="{% url 'check' %}?crop={{ info.crop }}">{% icon "camera" %}{% trans "Check a leaf of this crop" %}</a></p>
+  {% if others %}<h2>{% blocktrans with crop=info.crop_name %}More about: {{ crop }}{% endblocktrans %}</h2><ul class="links">{% for o in others %}<li><a href="{% url 'library_item' o.slug %}">{{ o.name }}</a></li>{% endfor %}</ul>{% endif %}
+</article>
+{% endblock %}

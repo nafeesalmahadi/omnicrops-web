@@ -1,0 +1,103 @@
+{% extends "base.html" %}{% load i18n omni static %}
+{% block title %}{% if d.sure %}{{ info.name }}{% else %}{% trans "The model is not sure" %}{% endif %} | OmniCrops{% endblock %}
+{% block content %}
+<article class="wrap page result" data-kind="{{ d.state }}">
+  <div class="result-photo">
+    <figure>
+      <img src="{% url 'photo' d.id %}" alt="{% trans 'Your leaf photo' %}" data-photo>
+      <figcaption class="no-print">
+        <button type="button" class="button small-button" data-parts="{% url 'parts' d.id %}" {% if d.parts_map %}data-ready="{% url 'photo_parts' d.id %}"{% endif %} data-t-photo="{% trans 'Show the photo' %}" data-t-parts="{% trans 'Show the important parts' %}" data-t-wait="{% trans 'Covering parts of the leaf one by one. This can take half a minute.' %}">{% icon "eye" %}<span>{% trans "Show the important parts" %}</span></button>
+        <p class="small" data-parts-text hidden data-t-help="{% trans 'Bright parts matter most for this answer. We cover small parts of the photo and see how much the confidence falls. This shows where the model looks. It does not prove that the answer is right.' %}"></p>
+      </figcaption>
+    </figure>
+    {% if notes %}<div class="photo-notes"><h2>{% trans "About your photo" %}</h2><ul>{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
+    <p class="small">{{ d.created|date:"j M Y, H:i" }}. {% blocktrans with m=d.model_name ms=d.time_ms|floatformat:0 %}Model {{ m }}, {{ ms }} ms.{% endblocktrans %}</p>
+  </div>
+
+  <div class="result-text" data-read>
+    <div class="verdict {% if d.state == 'unsure' %}unsure{% elif info.healthy %}healthy{% else %}sick{% endif %}">
+      {% if d.state == 'unsure' %}
+        <p class="verdict-top">{% icon "ask" %}{% trans "The model is not sure" %}</p>
+        <h1>{% trans "No safe answer for this photo" %}</h1>
+        <p>{% if d.crop_given and d.percent >= limit %}{% blocktrans %}The photo does not fit the crop that you named ({{ crop_name }}). Check the crop or take a new photo.{% endblocktrans %}{% else %}{% blocktrans with name=info.name %}The closest match is {{ name }}, but the confidence is too low. Do not treat your plants because of this result.{% endblocktrans %}{% endif %}</p>
+      {% else %}
+        <p class="verdict-top">{% if info.healthy %}{% icon "leaf" %}{% trans "No disease found" %}{% else %}{% icon "alert" %}{% trans "This looks like a disease" %}{% endif %}</p>
+        <h1>{{ info.name }}</h1>
+        <p class="verdict-facts">{{ info.crop_name }}{% if not info.healthy %}<span>{{ info.kind_name }}: <i>{{ info.agent }}</i></span>{% endif %}</p>
+      {% endif %}
+      <div class="meter" style="--v:{{ d.percent|floatformat:'1u' }}%;--limit:{{ limit }}%" role="img" aria-label="{% blocktrans with p=d.percent %}Confidence {{ p }} percent{% endblocktrans %}"><b></b><i></i></div>
+      <p class="meter-text"><strong>{{ d.percent }}%</strong> {% trans "confidence" %}<span>{% blocktrans %}We call an answer safe from {{ limit }}%.{% endblocktrans %}</span></p>
+    </div>
+
+    {% if d.state == 'untested' %}<p class="notice">{% trans "This class was tested only on lab photos and never on field photos. Compare the signs below with your plant before you act." %}</p>{% endif %}
+    {% if d.state == 'sure' and not info.healthy %}<p class="notice quiet">{% trans "About one of ten such answers is wrong. Compare the signs below with your plant." %}</p>{% endif %}
+    {% if crop_name %}<p class="notice quiet">{% blocktrans %}You told us that the crop is {{ crop_name }}, so only answers for this crop are shown.{% endblocktrans %}{% if free %} {% blocktrans with name=free.name %}Without this help the model would say: {{ name }}.{% endblocktrans %}{% endif %}</p>{% endif %}
+
+    {% if d.state == 'unsure' %}
+    <section class="next">
+      <h2>{% trans "What to do now" %}</h2>
+      <ol class="steps">
+        <li>{% trans "Take a new photo of one leaf in daylight. Go close and keep it sharp." %}</li>
+        <li>{% trans "Tell the site which crop it is. This leaves fewer wrong answers." %}</li>
+        <li>{% trans "Compare your plant with the three closest answers below." %}</li>
+        <li>{% trans "Still not sure? Show the plant to an agriculture officer or call 16123 in Bangladesh." %}</li>
+      </ol>
+      <p class="no-print"><a class="button main" href="{% url 'check' %}{% if d.crop_given %}?crop={{ d.crop_given }}{% endif %}">{% icon "camera" %}{% trans "Take a new photo" %}</a></p>
+    </section>
+    {% else %}
+    {% if not info.healthy %}<p class="speed speed-{{ info.speed }}">{{ info.speed_text }}</p>{% endif %}
+    <div class="tabs" data-tabs>
+      <div class="tab-list no-print" role="tablist">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">{% trans "What to do now" %}</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">{% trans "Signs" %}</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">{% trans "Cause" %}</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">{% trans "Prevent it" %}</button>
+      </div>
+      <section role="tabpanel" id="p1" aria-labelledby="t1"><h2>{% trans "What to do now" %}</h2><ul class="plain">{% for s in info.now %}<li>{{ s }}</li>{% endfor %}</ul></section>
+      <section role="tabpanel" id="p2" aria-labelledby="t2"><h2>{% trans "Signs" %}</h2><ul class="plain">{% for s in info.signs %}<li>{{ s }}</li>{% endfor %}</ul></section>
+      <section role="tabpanel" id="p3" aria-labelledby="t3"><h2>{% trans "Cause" %}</h2><p>{{ info.cause }}</p></section>
+      <section role="tabpanel" id="p4" aria-labelledby="t4"><h2>{% trans "Prevent it" %}</h2><ul class="plain">{% for s in info.prevent %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    </div>
+    <p class="small">{% trans "These texts are general advice. They do not come from the model. Ask an agriculture officer before you use any product." %}</p>
+    {% endif %}
+  </div>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">{% trans "Compare the closest answers" %}</h2>
+    <p>{% trans "Two diseases can look alike. Which signs fit your plant best?" %}</p>
+    <ol>
+      {% for t in top %}<li><p class="compare-p"><b style="--v:{{ t.percent|floatformat:'1u' }}%"></b>{{ t.percent }}%</p><h3><a href="{% url 'library_item' t.info.slug %}">{{ t.info.name }}</a></h3><ul>{% for s in t.info.signs %}<li>{{ s }}</li>{% endfor %}</ul></li>{% endfor %}
+    </ol>
+  </section>
+
+  <div class="actions no-print">
+    <a class="button main" href="{% url 'check' %}">{% icon "camera" %}{% trans "Check another leaf" %}</a>
+    <button class="button" type="button" data-listen hidden data-t-stop="{% trans 'Stop reading' %}">{% icon "sound" %}<span>{% trans "Read it to me" %}</span></button>
+    <button class="button" type="button" data-print>{% icon "print" %}{% trans "Print or save as PDF" %}</button>
+    {% if owner %}
+      <form action="{% url 'share' d.id %}" method="post">{% csrf_token %}<input type="hidden" name="shared" value="{% if d.shared %}0{% else %}1{% endif %}"><button class="button">{% icon "share" %}{% if d.shared %}{% trans "Make it private" %}{% else %}{% trans "Share with an expert" %}{% endif %}</button></form>
+      <form action="{% url 'delete' d.id %}" method="post" data-sure="{% trans 'Delete this photo and its result?' %}">{% csrf_token %}<button class="button danger">{% icon "trash" %}{% trans "Delete" %}</button></form>
+    {% endif %}
+  </div>
+  {% if owner and d.shared %}<div class="share-box no-print"><label for="link">{% trans "Anyone with this link can see the result:" %}</label><div><input id="link" readonly value="{{ share_url }}"><button class="button" type="button" data-copy="#link" data-t-done="{% trans 'Copied' %}">{% trans "Copy the link" %}</button></div></div>{% endif %}
+
+  {% if owner %}
+  <section class="feedback no-print" id="feedback">
+    <h2>{% trans "Was this answer right?" %}</h2>
+    <p>{% trans "Your answer helps us to find mistakes, most of all if an expert has seen the plant." %}</p>
+    <form action="{% url 'feedback' d.id %}" method="post">{% csrf_token %}
+      <div class="choices">
+        <label><input type="radio" name="feedback" value="yes" required {% if d.feedback == 'yes' %}checked{% endif %}><span>{% trans "Yes" %}</span></label>
+        <label><input type="radio" name="feedback" value="no" {% if d.feedback == 'no' %}checked{% endif %}><span>{% trans "No" %}</span></label>
+        <label><input type="radio" name="feedback" value="unsure" {% if d.feedback == 'unsure' %}checked{% endif %}><span>{% trans "I do not know" %}</span></label>
+      </div>
+      <div data-if-no><label for="fc">{% trans "What is it really?" %}</label>
+        <select id="fc" name="feedback_class"><option value="">{% trans "I do not know" %}</option>{% for c in crops %}<optgroup label="{{ c.name }}">{% for k in c.classes %}<option value="{{ k.key }}" {% if d.feedback_class == k.key %}selected{% endif %}>{{ k.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+      <label for="fn">{% trans "Note (optional)" %}</label><textarea id="fn" name="feedback_note" rows="2" maxlength="500">{{ d.feedback_note }}</textarea>
+      <label class="tick"><input type="checkbox" name="may_use" {% if d.may_use %}checked{% endif %}> <span>{% trans "My photo may be used for research to make the model better." %}</span></label>
+      <button class="button main">{% trans "Save my answer" %}</button>
+    </form>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

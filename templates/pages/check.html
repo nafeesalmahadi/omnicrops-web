@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n omni static %}{% get_current_language as LANG %}
+{% block title %}{% trans "Check a leaf" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page check-page">
+  <div class="check-main">
+    <h1>{% trans "Check a leaf" %}</h1>
+    {% include "parts/uploader.html" %}
+  </div>
+  <aside class="check-side">
+    <h2>{% trans "For a better answer" %}</h2>
+    <ol class="steps">
+      <li>{% trans "Choose one leaf with clear signs." %}</li>
+      <li>{% trans "Hold it in daylight but not in direct sun." %}</li>
+      <li>{% trans "Go close until the leaf fills the picture." %}</li>
+      <li>{% trans "Touch the leaf on the screen so that it is sharp." %}</li>
+    </ol>
+    <h2>{% trans "No photo at hand?" %}</h2>
+    <p>{% trans "Try one of these lab photos." %}</p>
+    <form action="{% url 'check' %}" method="post" class="samples">{% csrf_token %}
+      {% for s in samples %}<button name="sample" value="{{ s.key }}">{% if s.key == 'potato-late-blight' %}<img src="{% static 'img/samples/potato-late-blight.jpg' %}" alt="">{% elif s.key == 'corn-leaf-blight' %}<img src="{% static 'img/samples/corn-leaf-blight.jpg' %}" alt="">{% else %}<img src="{% static 'img/samples/apple-healthy.jpg' %}" alt="">{% endif %}<span>{{ s.crop|pair:LANG }}</span></button>{% endfor %}
+    </form>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/uploader.js' %}" defer></script>{% endblock %}

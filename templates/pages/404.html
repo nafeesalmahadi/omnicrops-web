@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load i18n omni %}
+{% block title %}{% trans "Page not found" %} | OmniCrops{% endblock %}
+{% block content %}<div class="wrap page"><div class="empty-big">{% leaf "corn" %}<h1>{% trans "This page does not exist" %}</h1><p>{% trans "The result may be deleted or private. Results without an account open only in the browser that made them." %}</p><a class="button main" href="{% url 'check' %}">{% trans "Check a leaf" %}</a></div></div>{% endblock %}

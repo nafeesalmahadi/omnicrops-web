@@ -1,0 +1,2 @@
+# Address of the GitHub release with omninet_lg.onnx and model_info.json (only the folder, without a file name)
+https://github.com/nafeesalmahadi/omnicrops-web/releases/download/v1.0

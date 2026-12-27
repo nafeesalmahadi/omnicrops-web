@@ -1,0 +1,7 @@
+Put these files from OmniNetLG_webapp.zip into this folder:
+
+  omninet_lg.onnx        the model
+  model_info.json        class names, temperature and the limit for safe answers
+  omninet_lg.onnx.data   only if it is in your zip
+
+Then run:  .venv/bin/python manage.py check_model

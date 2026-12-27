@@ -1,0 +1,88 @@
+{% load static i18n omni %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}OmniCrops{% endblock %}</title>
+<meta name="description" content="{% trans 'Take a photo of a leaf and see which disease it may have. For 14 crops, in English and Bangla.' %}">
+<meta name="theme-color" content="#123524">
+<link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+<link rel="manifest" href="{% url 'manifest' %}">
+<link rel="preload" href="{% if LANG == 'bn' %}{% static 'fonts/anek-bangla-bengali.woff2' %}{% else %}{% static 'fonts/anek-latin-latin.woff2' %}{% endif %}" as="font" type="font/woff2" crossorigin>
+<script src="{% static 'js/theme.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">{% trans "Go to the content" %}</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/icon.svg' %}" alt="" width="36" height="36"><span>OmniCrops</span></a>
+    <nav class="top-nav" aria-label="{% trans 'Main pages' %}">
+      {% with at=request.resolver_match.url_name %}
+      <a href="{% url 'check' %}" {% if at == 'check' %}aria-current="page"{% endif %}>{% trans "Check a leaf" %}</a>
+      <a href="{% url 'history' %}" {% if at == 'history' %}aria-current="page"{% endif %}>{% trans "My checks" %}</a>
+      <a href="{% url 'library' %}" {% if at == 'library' or at == 'library_item' %}aria-current="page"{% endif %}>{% trans "Plant library" %}</a>
+      <a href="{% url 'research' %}" {% if at == 'research' %}aria-current="page"{% endif %}>{% trans "Research" %}</a>
+      {% endwith %}
+    </nav>
+    <div class="top-tools">
+      <form action="{% url 'set_language' %}" method="post" class="lang">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button name="language" value="en" lang="en" {% if LANG == 'en' %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>English</button><button name="language" value="bn" lang="bn" {% if LANG == 'bn' %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>বাংলা</button>
+      </form>
+      <button class="square" type="button" data-theme-switch aria-label="{% trans 'Light or dark' %}" title="{% trans 'Light or dark' %}">{% icon "sun" %}</button>
+      <details class="account">
+        <summary class="square" aria-label="{% trans 'Account' %}" title="{% trans 'Account' %}">{% icon "user" %}</summary>
+        <div class="account-menu">
+          {% if user.is_authenticated %}
+            <p>{% blocktrans with name=user.get_username %}Signed in as {{ name }}{% endblocktrans %}</p>
+            <a href="{% url 'history' %}">{% trans "My checks" %}</a>
+            <a href="{% url 'password_change' %}">{% trans "Change password" %}</a>
+            {% if user.is_staff %}<a href="{% url 'insights' %}">{% trans "Numbers of the site" %}</a><a href="{% url 'admin:index' %}">{% trans "Admin" %}</a>{% endif %}
+            <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="linklike">{% trans "Sign out" %}</button></form>
+          {% else %}
+            <p>{% trans "You can use the site without an account. With an account you see your checks on every device." %}</p>
+            <a href="{% url 'login' %}">{% trans "Sign in" %}</a>
+            <a href="{% url 'signup' %}">{% trans "Create an account" %}</a>
+          {% endif %}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+{% if messages %}<div class="wrap messages" role="status">{% for m in messages %}<p class="message {{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="bottom">
+  <div class="wrap bottom-grid">
+    <div>
+      <p class="bottom-name">OmniCrops</p>
+      <p>{% trans "A research tool. It gives a first idea and can be wrong. Ask an expert before you treat your plants." %}</p>
+      <p>{% trans "Sample photos: PlantVillage dataset (Hughes and Salathé, 2015)." %}</p>
+    </div>
+    <div>
+      <p class="bottom-name">{% trans "Ask a person" %}</p>
+      <p>{% trans "In Bangladesh you can call the Krishi Call Center:" %} <a href="tel:16123" class="tel">16123</a></p>
+      <p>{% trans "Or visit your nearest agriculture office." %}</p>
+    </div>
+    <nav aria-label="{% trans 'More pages' %}">
+      <a href="{% url 'research' %}">{% trans "Research" %}</a>
+      <a href="{% url 'developers' %}">{% trans "For developers" %}</a>
+      <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+      <a href="{% url 'privacy' %}">{% trans "Your photos and privacy" %}</a>
+    </nav>
+  </div>
+</footer>
+<nav class="tabs-bar" aria-label="{% trans 'Main pages' %}">
+  {% with at=request.resolver_match.url_name %}
+  <a href="{% url 'check' %}" {% if at == 'check' or at == 'home' %}aria-current="page"{% endif %}>{% icon "camera" %}{% trans "Check" %}</a>
+  <a href="{% url 'history' %}" {% if at == 'history' %}aria-current="page"{% endif %}>{% icon "list" %}{% trans "My checks" %}</a>
+  <a href="{% url 'library' %}" {% if at == 'library' or at == 'library_item' %}aria-current="page"{% endif %}>{% icon "book" %}{% trans "Library" %}</a>
+  <a href="{% url 'research' %}" {% if at == 'research' %}aria-current="page"{% endif %}>{% icon "chart" %}{% trans "Research" %}</a>
+  {% endwith %}
+</nav>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

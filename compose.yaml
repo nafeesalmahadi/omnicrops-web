@@ -1,0 +1,23 @@
+# Website with HTTPS. DOMAIN and SECRET_KEY come from the file .env (deploy/azure.sh writes them).
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DEBUG: "0"
+      ALLOWED_HOSTS: "${DOMAIN},localhost"
+      CSRF_TRUSTED_ORIGINS: "https://${DOMAIN}"
+      DATABASE_URL: sqlite:////data/db.sqlite3
+      MEDIA_ROOT: /data/media
+    volumes: ["data:/data"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [web]
+    command: caddy reverse-proxy --from ${DOMAIN} --to web:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+volumes:
+  data:
+  caddy:

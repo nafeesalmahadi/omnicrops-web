@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Numbers of the site" %} | OmniCrops{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <h1>{% trans "Numbers of the site" %}</h1>
+  <dl class="facts"><div><dt>{% trans "Checks" %}</dt><dd>{{ n }}</dd></div><div><dt>{% trans "Model was sure" %}</dt><dd>{{ sure_share }}%</dd></div><div><dt>{% trans "Users say right" %}</dt><dd>{% if judged %}{{ right_share }}% <small>({{ a.yes }} / {{ judged }})</small>{% else %}-{% endif %}</dd></div><div><dt>{% trans "Photos for research" %}</dt><dd>{{ a.may }}</dd></div><div><dt>{% trans "Checked by an expert" %}</dt><dd>{{ a.expert }}</dd></div></dl>
+  <h2>{% trans "Checks in the last 30 days" %}</h2>
+  <div class="days">{% for d in days %}<div title="{{ d.day|date:'j M' }}: {{ d.n }}"><b style="--v:{{ d.height }}%"></b>{% if forloop.first or forloop.last or forloop.counter0|divisibleby:7 and forloop.counter0 < 28 %}<span>{{ d.day|date:"j M" }}</span>{% endif %}</div>{% endfor %}</div>
+  <div class="two">
+    <div><h2>{% trans "Most common answers" %}</h2>{% if classes %}<div class="bars">{% for c in classes %}<div><span>{{ c.info.name }}</span><b style="--v:{% widthratio c.n most 100 %}%"></b><em>{{ c.n }}</em></div>{% endfor %}</div>{% else %}<p>{% trans "No checks yet." %}</p>{% endif %}</div>
+    <div><h2>{% trans "Mistakes that users report" %}</h2>{% if wrong %}<div class="table-box"><table><thead><tr><th scope="col">{% trans "Model said" %}</th><th scope="col">{% trans "User said" %}</th><th scope="col">{% trans "Times" %}</th></tr></thead><tbody>{% for w in wrong %}<tr><td>{{ w.answer.name }}</td><td>{{ w.said.name }}</td><td>{{ w.n }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>{% trans "No mistakes reported yet." %}</p>{% endif %}</div>
+  </div>
+  <p><a class="button main" href="{% url 'admin:diagnosis_diagnosis_changelist' %}">{% trans "Look at the photos" %}</a></p>
+  <p class="small">{% trans "Users are not experts. Their answers show where to look, not how accurate the model is." %}</p>
+</div>
+{% endblock %}
