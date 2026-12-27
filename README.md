@@ -13,10 +13,13 @@
 </p>
 
 <p align="center">
+  <a href="https://omnicrops-ai.eastasia.cloudapp.azure.com"><img alt="Open the live site" src="https://img.shields.io/badge/Open_the_live_site-F2B81C?style=for-the-badge&logo=leaflet&logoColor=123524"></a>
+</p>
+
+<p align="center">
   <a href="#try-it">Try it</a> |
   <a href="#what-it-does">What it does</a> |
   <a href="#results">Results</a> |
-  <a href="#the-model">The model</a> |
   <a href="#how-it-is-built">How it is built</a> |
   <a href="#limits">Limits</a> |
   <a href="#cite">Cite</a>
@@ -24,13 +27,13 @@
 
 This is the website of the paper **OmniCrops: A CNN-Transformer hybrid for multi-crop leaf disease classification, from lab images to field photos**. It runs the final model **OmniNet-LG** on a normal processor. No graphics card is needed.
 
-![Home page](docs/images/home.png)
+[![Home page](docs/images/home.png)](https://omnicrops-ai.eastasia.cloudapp.azure.com)
 
 ## Try it
 
 ### Live site
 
-> **https://YOUR-SITE-ADDRESS** (the authors add the address here)
+> **https://omnicrops-ai.eastasia.cloudapp.azure.com**
 
 Open **Check a leaf** and press one of the three sample photos. No account is needed.
 
@@ -98,26 +101,14 @@ Eight models were trained and tested under the same rules. The lab test has 3,48
 
 <sub>Lab: mean of two runs. Field without field photos: two runs combined. Field with field photos: 3-fold test in which every photo was tested by a model that never saw it.</sub>
 
+The model on this site was trained with field photos in a last step. Its confidence was corrected on field photos too. The site calls an answer safe when the confidence is above the limit in `model/model_info.json` (0.77). In our tests about nine of ten such answers were right.
+
 What we learned:
 
 - **A high lab score says little about the field.** All eight models lose more than half of their accuracy.
 - **Field photos help most.** About 130 of them raised the accuracy of OmniNet-LG by 16 points.
 - **The best models are close.** Without field photos there is no clear difference between OmniNet-LG, ConvNeXt-Tiny and OmniNet-CS. With field photos there is none between OmniNet-LG, ViT-Base and OmniNet-CS.
-- **Not every idea worked.** The leaf map of our model did not help on field photos.
-
-## The model
-
-![OmniNet-LG](docs/images/architecture.png)
-
-OmniNet-LG joins ConvNeXt-Tiny and Swin-Tiny. The two exchange information between image regions through cross-attention. A small leaf map tells them where the leaf is.
-
-<details>
-<summary><b>Steps of the study</b></summary>
-
-![Steps of the study](docs/images/methodology.png)
-</details>
-
-The file in this project was trained with field photos in a last step. Its confidence was corrected on field photos too. The site calls an answer safe from the limit in `model/model_info.json` (0.77). In our tests about nine of ten such answers were right.
+- **Not every idea worked.** One part of our model did not help on field photos.
 
 ## How it is built
 
