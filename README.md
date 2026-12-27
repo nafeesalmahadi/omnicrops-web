@@ -5,7 +5,6 @@
   <img alt="Django 5.2" src="https://img.shields.io/badge/Django-5.2_LTS-123524?logo=django&logoColor=white">
   <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-CPU-4C7B3A?logo=onnx&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/Languages-English_%7C_বাংলা-F2B81C">
-  <a href="../../actions/workflows/tests.yml"><img alt="Tests" src="../../actions/workflows/tests.yml/badge.svg"></a>
 </p>
 
 <p align="center">
