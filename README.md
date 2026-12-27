@@ -169,7 +169,7 @@ DEBUG=1 .venv/bin/python manage.py test
 
 ```bibtex
 @unpublished{mahadi2026omnicrops,
-  author = {Mahadi, Nafees Al and others},
+  author = {Mahadi, Nafees Al},
   title  = {{OmniCrops}: A {CNN}-Transformer hybrid for multi-crop leaf disease classification, from lab images to field photos},
   note   = {Manuscript},
   year   = {2026}
